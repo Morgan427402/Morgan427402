@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Graduate student research profile and interactive GLSL visualizations.">
+  <title>Your Name — Graduate Student</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Home">YN</a>
+    <nav aria-label="Primary navigation">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#simulations">Simulations</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Graduate student · Your department</p>
+        <h1 id="hero-title">Your Name</h1>
+        <p class="lede">
+          I study <strong>your broad research area</strong>, with particular interest in
+          numerical methods, emergent behavior, and scientific visualization.
+        </p>
+        <div class="hero-links">
+          <a class="button primary" href="#simulations">Explore simulations</a>
+          <a class="button" href="https://github.com/YOUR-USERNAME">View GitHub</a>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="Profile summary">
+        <div class="portrait-placeholder" role="img" aria-label="Replace this placeholder with your portrait">
+          Add photo
+        </div>
+        <dl>
+          <div><dt>Program</dt><dd>PhD in Your Field</dd></div>
+          <div><dt>Institution</dt><dd>Your University</dd></div>
+          <div><dt>Location</dt><dd>Your City</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section id="about" class="content-section">
+      <p class="section-number">01</p>
+      <div>
+        <h2>About</h2>
+        <p>
+          Write a concise biography here. A useful structure is: what you work on,
+          how you approach it, what motivates the work, and one sentence about your
+          background. Keep this section to roughly 100–180 words.
+        </p>
+        <p>
+          Outside research, I enjoy <em>your interests</em>. This site also serves as a
+          notebook for small GPU experiments and interactive explanations.
+        </p>
+      </div>
+    </section>
+
+    <section id="research" class="content-section">
+      <p class="section-number">02</p>
+      <div>
+        <h2>Research interests</h2>
+        <div class="tag-list" aria-label="Research interests">
+          <span>Computational physics</span>
+          <span>Nonlinear dynamics</span>
+          <span>Scientific computing</span>
+          <span>GPU programming</span>
+          <span>Visualization</span>
+        </div>
+        <div class="research-grid">
+          <article>
+            <h3>Current project</h3>
+            <p>Describe your dissertation or main research project in two or three sentences.</p>
+          </article>
+          <article>
+            <h3>Methods</h3>
+            <p>List the mathematical, computational, experimental, or theoretical tools you use.</p>
+          </article>
+          <article>
+            <h3>Open questions</h3>
+            <p>State one or two questions that currently guide your work.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulations" class="simulations-section" aria-labelledby="simulations-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-number">03</p>
+          <h2 id="simulations-title">GLSL simulations</h2>
+        </div>
+        <p>
+          These run directly in the browser with WebGL2. Move the pointer over a
+          canvas to interact with it.
+        </p>
+      </div>
+
+      <div class="simulation-grid">
+        <article class="simulation-card">
+          <div class="canvas-wrap">
+            <canvas class="shader-canvas" data-shader="shaders/waves.frag" aria-label="Animated wave interference visualization"></canvas>
+            <pre class="shader-error" hidden></pre>
+          </div>
+          <div class="simulation-copy">
+            <div>
+              <p class="kicker">Interference</p>
+              <h3>Coupled wave field</h3>
+            </div>
+            <p>
+              A procedural field built from moving radial sources. Pointer position
+              changes one source location.
+            </p>
+            <a href="shaders/waves.frag">View shader source</a>
+          </div>
+        </article>
+
+        <article class="simulation-card">
+          <div class="canvas-wrap">
+            <canvas class="shader-canvas" data-shader="shaders/phase-field.frag" aria-label="Animated phase field visualization"></canvas>
+            <pre class="shader-error" hidden></pre>
+          </div>
+          <div class="simulation-copy">
+            <div>
+              <p class="kicker">Phase field</p>
+              <h3>Competing domains</h3>
+            </div>
+            <p>
+              A compact, shader-only visualization of evolving domains made from
+              layered oscillatory fields.
+            </p>
+            <a href="shaders/phase-field.frag">View shader source</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="content-section contact-section">
+      <p class="section-number">04</p>
+      <div>
+        <h2>Contact</h2>
+        <p>
+          The best way to reach me is at
+          <a href="mailto:you@university.edu">you@university.edu</a>.
+          You can also find my code and research notes on
+          <a href="https://github.com/YOUR-USERNAME">GitHub</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with semantic HTML, CSS, JavaScript, and GLSL.</p>
+    <p>© <span id="year"></span> Your Name</p>
+  </footer>
+</body>
+</html>

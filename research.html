@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang = "en">
+
+<head>
+    <meta charset = "utf-8">
+
+    <meta name = "viewport" content = "width=device-width, initial-scale=1">
+
+    <meta name = "description" content = "Math PhD student interested in peroclation theory, PDEs, and math visualization.">
+    <title> Morgan Shuman - PhD Student</title>
+
+    <link rel = "stylesheet" href = "assets/css/styles.css">
+    <script type = "module" src = "assets/js/main.js"></script>
+</head>
+
+<body>
+
+<!-- Add an animated background -->
+    <canvas
+        id = "gl-background"
+        class = "shader-canvas"
+        data-shader = "shaders/background.frag"
+        aria-hidden = "true"
+    ></canvas>
+
+    <header class = "site-header page-content">
+        <nav aria-label = "Primary navigation">
+            <a href = "index.html">Home</a>
+            <a href = "research.html" aria-current = "page">Research Interests</a>
+            <a href = "notes.html">Notes</a>
+            <a href = "slides.html">Slides</a>
+            <a href = "visuals.html">Visuals</a>
+        </nav>
+    </header>
+
+  <main id="top" class = "page-content">
+    <section class aria-labelledby="hero-title">
+      <div class>
+        <h2 id="hero-title">Research Interests</h2>
+        <p class="longe">
+            I am greatly interested in percolation theory, partial differential equations (PDEs), and random topics that I come across.
+            Below you can find some areas that I am currently working on.
+        </p>
+      </div>
+    </div>
+    </section>
+
+    <section
+        id="publications"
+        class="publications-section"
+        aria-labelledby="publications-title"
+    >
+    <header class="publications-header">
+        <p class="eyebrow">Statistical physics · probability · algebraic topology </p>
+        <h2 id="publications-title">Percolation Theory</h2>
+    </header>
+
+    <div class="publication-list">
+    <article class="publication-row">
+      <div class="publication-preview canvas-wrap">
+        <canvas
+          class="shader-canvas"
+          data-shader="shaders/researchInterests/percolation/perc.frag"
+          aria-label="Animated preview"
+        ></canvas>
+
+        <pre class="shader-error" hidden></pre>
+      </div>
+
+      <div class="publication-copy">
+        <h3>
+          <a href="notes/VoronoiTopStability.html">
+            What is... Percolation Theory?
+          </a>
+        </h3>
+
+        <p class="publication-authors">
+          Morgan Shuman
+        </p>
+
+        <a
+          class="publication-description"
+          href="notes/VoronoiTopStability.html"
+        >
+          Percolation is a mathematical model of its namesake, e.g, water percolating through a rock. It's actually a terrible model of this, yet it's a beautiful and most archetypal instance of a phase transition!
+        </a>
+      </div>
+    </article>
+
+    <article class="publication-row">
+      <div class="publication-preview canvas-wrap">
+        <canvas
+          class="shader-canvas"
+          data-shader="shaders/researchInterests/percolation/homologicalPerc.frag"
+          aria-label="Animated preview"
+        ></canvas>
+
+        <pre class="shader-error" hidden></pre>
+      </div>
+
+      <div class="publication-copy">
+        <h3>
+          <a href="notes/project-two.html">
+            What is... Homological Percolation?
+          </a>
+        </h3>
+
+        <p class="publication-authors">
+          Morgan Shuman
+        </p>
+
+        <a
+          class="publication-description"
+          href="notes/project-two.html"
+        >
+          Homological percolation studies the phase transitions in the homology of the percolation model. Despite this seemingly circular description, the motivation is clear: when 
+          do surfaces emerge in the percolation model? This is tricky a priori, luckily, we can detect surfaces with homology!
+        </a>
+      </div>
+    </article>
+  </div>
+    
+    <section
+        id="publications"
+        class="publications-section"
+        aria-labelledby="publications-title"
+    >
+    <header class="publications-header">
+        <p class="eyebrow">Partial differential equations · optimal control · numerical analysis </p>
+        <h2 id="publications-title">PDE-Constrained Optimization</h2>
+    </header>
+
+    <div class="publication-list">
+    <article class="publication-row">
+      <div class="publication-preview canvas-wrap">
+        <canvas
+          class="shader-canvas"
+          data-shader="shaders/waves.frag"
+          aria-label="Animated preview"
+        ></canvas>
+
+        <pre class="shader-error" hidden></pre>
+      </div>
+
+      <div class="publication-copy">
+        <h3>
+          <a href="notes/VoronoiTopStability.html">
+            What is... PDE-Constrained Optimization?
+          </a>
+        </h3>
+
+        <p class="publication-authors">
+          Morgan Shuman
+        </p>
+
+        <a
+          class="publication-description"
+          href="notes/VoronoiTopStability.html"
+        >
+          Optimization with PDEs as the constraints! Of course, the name is self-descriptive, but the applications are important! Many phenomena in life are governed by PDEs,
+          many engineering applications are guided by controlling PDE solutions. So, how can we find the optimal control? 
+        </a>
+      </div>
+    </article>
+
+    <article class="publication-row">
+      <div class="publication-preview canvas-wrap">
+        <canvas
+          class="shader-canvas"
+          data-shader="shaders/phase-field.frag"
+          aria-label="Animated preview"
+        ></canvas>
+
+        <pre class="shader-error" hidden></pre>
+      </div>
+
+      <div class="publication-copy">
+        <h3>
+          <a href="notes/project-two.html">
+            What is... Rockafellian Relaxation?
+          </a>
+        </h3>
+
+        <p class="publication-authors">
+          Morgan Shuman
+        </p>
+
+        <a
+          class="publication-description"
+          href="notes/project-two.html"
+        >
+          Oh no! My optimization problem is unstable under perturbations! Relax! With Rockafellian relaxation, include pesky perturbations as a parameter to optimize over.
+          This "convexifies" your problem and introduces a robustness to your optimal control. 
+        </a>
+      </div>
+    </article>
+
+</section>
+    
+  <script type = "module" src = "assets/js/main.js"></script>
+</body>
+
+</html>

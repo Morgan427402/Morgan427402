@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang = "en">
+
+<head>
+    <meta charset = "utf-8">
+
+    <meta name = "viewport" content = "width=device-width, initial-scale=1">
+
+    <meta name = "description" content = "Math PhD student interested in peroclation theory, PDEs, and math visualization.">
+    <title> Morgan Shuman - PhD Student</title>
+
+    <link rel = "stylesheet" href = "assets/css/styles.css">
+    <script type = "module" src = "assets/js/main.js"></script>
+</head>
+
+<body>
+
+<!-- Add an animated background -->
+    <canvas
+        id = "gl-background"
+        class = "shader-canvas"
+        data-shader = "shaders/background.frag"
+        aria-hidden = "true"
+    ></canvas>
+
+    <header class = "site-header page-content">
+        <nav aria-label = "Primary navigation">
+            <a href = "index.html">Home</a>
+            <a href = "research.html">Research Interests</a>
+            <a href = "notes.html"aria-current = "page">Notes</a>
+            <a href = "slides.html">Slides</a>
+            <a href = "visuals.html">Visuals</a>
+        </nav>
+    </header>
+
+  <main id="top" class = "page-content">
+    <section class aria-labelledby="hero-title">
+      <div class>
+        <h2 id="hero-title">Notes</h2>
+        <p class="longe">
+            There's a lot I want to learn, so I try to write up some topics here. I will also try to keep them organized.
+        </p>
+      </div>
+    </div>
+    </section>
+
+    <section
+        id="publications"
+        class="publications-section"
+        aria-labelledby="publications-title"
+    >
+    <header class="publications-header">
+        <p class="eyebrow">Analysis · measure theory </p>
+        <h2 id="publications-title">Probability Theory</h2>
+    </header>
+
+    <div class="publication-list">
+    <article class="publication-row">
+      <div class="publication-preview canvas-wrap">
+        <canvas
+          class="shader-canvas"
+          data-shader="shaders/notes/probability/borelCantelli.frag"
+          aria-label="Animated preview"
+        ></canvas>
+
+        <pre class="shader-error" hidden></pre>
+      </div>
+
+      <div class="publication-copy">
+        <h3>
+          <a href="notes/VoronoiTopStability.html">
+            Borel-Cantelli Lemmas
+          </a>
+        </h3>
+
+        <p class="publication-authors">
+          Morgan Shuman
+        </p>
+
+        <a
+          class="publication-description"
+          href="notes/VoronoiTopStability.html"
+        >
+          asdf
+        </a>
+      </div>
+    </article>
+
+    <article class="publication-row">
+      <div class="publication-preview canvas-wrap">
+        <canvas
+          class="shader-canvas"
+          data-shader="shaders/notes/probability/lawOfIteratedLog.frag"
+          aria-label="Animated preview"
+        ></canvas>
+
+        <pre class="shader-error" hidden></pre>
+      </div>
+
+      <div class="publication-copy">
+        <h3>
+          <a href="notes/project-two.html">
+            Law of the Iterated Logarithm
+          </a>
+        </h3>
+
+        <p class="publication-authors">
+          Morgan Shuman
+        </p>
+
+        <a
+          class="publication-description"
+          href="notes/project-two.html"
+        >
+          
+        </a>
+      </div>
+    </article>
+  </div>
+    
+    <section
+        id="publications"
+        class="publications-section"
+        aria-labelledby="publications-title"
+    >
+    <header class="publications-header">
+        <p class="eyebrow">Geometry · Topology · Algebra </p>
+        <h2 id="publications-title">Geometric Group Theory</h2>
+    </header>
+
+    <div class="publication-list">
+    <article class="publication-row">
+      <div class="publication-preview canvas-wrap">
+        <canvas
+          class="shader-canvas"
+          data-shader="shaders/notes/geometricGroupTheory/cayleyGraph.frag"
+          aria-label="Animated preview"
+        ></canvas>
+
+        <pre class="shader-error" hidden></pre>
+      </div>
+
+      <div class="publication-copy">
+        <h3>
+          <a href="notes/VoronoiTopStability.html">
+            Cayley Graphs
+          </a>
+        </h3>
+
+        <p class="publication-authors">
+          Morgan Shuman
+        </p>
+
+        <a
+          class="publication-description"
+          href="notes/VoronoiTopStability.html"
+        >
+        asdf
+        </a>
+      </div>
+    </article>
+
+</section>
+    
+  <script type = "module" src = "assets/js/main.js"></script>
+</body>
+
+</html>

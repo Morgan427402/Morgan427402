@@ -1,163 +1,146 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Graduate student research profile and interactive GLSL visualizations.">
-  <title>Your Name — Graduate Student</title>
-  <link rel="stylesheet" href="assets/css/styles.css">
+  
+  <meta name="description" content="Math PhD Student interested in percolation theory, PDEs, and math visualization.">
+  <title>Morgan Shuman — PhD Student</title>
+  
+  <link rel="stylesheet" href="assets/css/styles.css"> 
   <script type="module" src="assets/js/main.js"></script>
 </head>
+
 <body>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Home">YN</a>
+
+  <!-- Add an animated background -->
+   <canvas
+  id="gl-background"
+  class="shader-canvas"
+  data-shader="shaders/background.frag"
+  aria-hidden="true"
+></canvas>
+  
+  <!-- Header stuff -->
+  <header class="site-header page-content">
     <nav aria-label="Primary navigation">
-      <a href="#about">About</a>
-      <a href="#research">Research</a>
-      <a href="#simulations">Simulations</a>
-      <a href="#contact">Contact</a>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="research.html">Research Interests</a>
+      <a href="notes.html">Notes</a>
+      <a href="slides.html">Slides</a>
+      <a href="visuals.html">Visuals</a>
     </nav>
   </header>
-
-  <main id="top">
+  
+  <main id="top" class = "page-content">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">Graduate student · Your department</p>
-        <h1 id="hero-title">Your Name</h1>
+        <p class="eyebrow">PhD student · Mathematical Sciences · George Mason University</p>
+        <h1 id="hero-title">Morgan Shuman</h1>
         <p class="lede">
-          I study <strong>your broad research area</strong>, with particular interest in
-          numerical methods, emergent behavior, and scientific visualization.
+          Hello! I'm a third year math PhD student interested in percolation theory, partial differential equations, and graphics. I always enjoy meeting new people, so please don't hesitate to reach out!
         </p>
-        <div class="hero-links">
-          <a class="button primary" href="#simulations">Explore simulations</a>
-          <a class="button" href="https://github.com/YOUR-USERNAME">View GitHub</a>
-        </div>
+        <p>
+          My email:
+          <a href="mailto:mshuman4@gmu.edu">
+            mshuman4@gmu.edu
+          </a>.
+          ALSO! THIS WEBSITE IS UNDER CONSTRUCTION!
+        </p>
       </div>
 
       <aside class="profile-card" aria-label="Profile summary">
-        <div class="portrait-placeholder" role="img" aria-label="Replace this placeholder with your portrait">
-          Add photo
-        </div>
-        <dl>
-          <div><dt>Program</dt><dd>PhD in Your Field</dd></div>
-          <div><dt>Institution</dt><dd>Your University</dd></div>
-          <div><dt>Location</dt><dd>Your City</dd></div>
-        </dl>
+          <img
+            class = "profile-photo"
+            src = "assets/images/MyPicture.png"
+            alt = "My portrait"  
+          >
       </aside>
+    </div>
     </section>
 
-    <section id="about" class="content-section">
-      <p class="section-number">01</p>
-      <div>
-        <h2>About</h2>
-        <p>
-          Write a concise biography here. A useful structure is: what you work on,
-          how you approach it, what motivates the work, and one sentence about your
-          background. Keep this section to roughly 100–180 words.
+<section
+  id="publications"
+  class="publications-section"
+  aria-labelledby="publications-title"
+>
+  <header class="publications-header">
+    <p class="eyebrow">Preprints and papers</p>
+    <h2 id="publications-title">Publications</h2>
+
+    <p>
+      You can find a list of my work below.
+    </p>
+  </header>
+
+  <div class="publication-list">
+    <article class="publication-row">
+      <div class="publication-preview canvas-wrap">
+        <canvas
+          class="shader-canvas"
+          data-shader="shaders/publications/voronoiTopStab.frag"
+          aria-label="Animated preview"
+        ></canvas>
+
+        <pre class="shader-error" hidden></pre>
+      </div>
+
+      <div class="publication-copy">
+        <h3>
+          <a href="notes/VoronoiTopStability.html">
+            Voronoi Percolation: Topological Stability and Giant Cycles
+          </a>
+        </h3>
+
+        <p class="publication-authors">
+          Benjamin Schweinhart, Morgan Shuman
         </p>
-        <p>
-          Outside research, I enjoy <em>your interests</em>. This site also serves as a
-          notebook for small GPU experiments and interactive explanations.
+
+        <a
+          class="publication-description"
+          href="notes/VoronoiTopStability.html"
+        >
+          We show that the topology of Poisson-Voronoi percolation is preserved under discretization and slightly additional coloring.
+          Consequently, this establishes a sharp phase transition for monotone and symmetric topological events. In particular, giant i-cycles on the 2i-dimensional torus emerge at p = 1/2 in Poisson-Voronoi percolation.
+        </a>
+      </div>
+    </article>
+
+    <article class="publication-row">
+      <div class="publication-preview canvas-wrap">
+        <canvas
+          class="shader-canvas"
+          data-shader="shaders/publications/relaxationPDECOmosco.frag"
+          aria-label="Animated preview"
+        ></canvas>
+
+        <pre class="shader-error" hidden></pre>
+      </div>
+
+      <div class="publication-copy">
+        <h3>
+          <a href="notes/project-two.html">
+            Rockafellian Relaxation of PDE-constrained optimization (WIP)
+          </a>
+        </h3>
+
+        <p class="publication-authors">
+          Harbir Antil, Morgan Shuman
         </p>
+
+        <a
+          class="publication-description"
+          href="notes/project-two.html"
+        >
+          We study and extend a framework of relaxation for PDE-constrained optimization problems. 
+        </a>
       </div>
-    </section>
+    </article>
+  </div>
+</section>
 
-    <section id="research" class="content-section">
-      <p class="section-number">02</p>
-      <div>
-        <h2>Research interests</h2>
-        <div class="tag-list" aria-label="Research interests">
-          <span>Computational physics</span>
-          <span>Nonlinear dynamics</span>
-          <span>Scientific computing</span>
-          <span>GPU programming</span>
-          <span>Visualization</span>
-        </div>
-        <div class="research-grid">
-          <article>
-            <h3>Current project</h3>
-            <p>Describe your dissertation or main research project in two or three sentences.</p>
-          </article>
-          <article>
-            <h3>Methods</h3>
-            <p>List the mathematical, computational, experimental, or theoretical tools you use.</p>
-          </article>
-          <article>
-            <h3>Open questions</h3>
-            <p>State one or two questions that currently guide your work.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="simulations" class="simulations-section" aria-labelledby="simulations-title">
-      <div class="section-heading">
-        <div>
-          <p class="section-number">03</p>
-          <h2 id="simulations-title">GLSL simulations</h2>
-        </div>
-        <p>
-          These run directly in the browser with WebGL2. Move the pointer over a
-          canvas to interact with it.
-        </p>
-      </div>
-
-      <div class="simulation-grid">
-        <article class="simulation-card">
-          <div class="canvas-wrap">
-            <canvas class="shader-canvas" data-shader="shaders/waves.frag" aria-label="Animated wave interference visualization"></canvas>
-            <pre class="shader-error" hidden></pre>
-          </div>
-          <div class="simulation-copy">
-            <div>
-              <p class="kicker">Interference</p>
-              <h3>Coupled wave field</h3>
-            </div>
-            <p>
-              A procedural field built from moving radial sources. Pointer position
-              changes one source location.
-            </p>
-            <a href="shaders/waves.frag">View shader source</a>
-          </div>
-        </article>
-
-        <article class="simulation-card">
-          <div class="canvas-wrap">
-            <canvas class="shader-canvas" data-shader="shaders/phase-field.frag" aria-label="Animated phase field visualization"></canvas>
-            <pre class="shader-error" hidden></pre>
-          </div>
-          <div class="simulation-copy">
-            <div>
-              <p class="kicker">Phase field</p>
-              <h3>Competing domains</h3>
-            </div>
-            <p>
-              A compact, shader-only visualization of evolving domains made from
-              layered oscillatory fields.
-            </p>
-            <a href="shaders/phase-field.frag">View shader source</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="contact" class="content-section contact-section">
-      <p class="section-number">04</p>
-      <div>
-        <h2>Contact</h2>
-        <p>
-          The best way to reach me is at
-          <a href="mailto:you@university.edu">you@university.edu</a>.
-          You can also find my code and research notes on
-          <a href="https://github.com/YOUR-USERNAME">GitHub</a>.
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>Built with semantic HTML, CSS, JavaScript, and GLSL.</p>
-    <p>© <span id="year"></span> Your Name</p>
-  </footer>
+  <script type = "module" src = "assets/js/main.js"></script>
 </body>
 </html>

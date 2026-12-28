@@ -8,24 +8,59 @@ uniform vec2 u_mouse;
 
 out vec4 outColor;
 
-void main() {
-    vec2 uv =
-        (2.0 * gl_FragCoord.xy - u_resolution.xy)
-        / u_resolution.y;
+float sdSphere(vec3 p, float s)
+{
+    return length(p) - s;
+}
 
-    float t = u_time * 1.;
+float sdBox(vec3 p, vec3 b)
+{
+    vec3 q = abs(p) - b;
+    return length(max(q, 0.0)) + min(max(q.x, max(q.y,q.z)), 0.0);
+}
 
-    float a = sin(uv.x * 4.0 + uv.y * 2.0 + t);
-    float b = cos(uv.x * 2.0 - uv.y * 5.0 - t * 1.3);
-    float c = sin(length(uv) * 7.0 - t * 2.0);
+float smin(float x, float y, float k)
+{
+    float r = exp2(-x/k) + exp2(-y/k);
+    return -k * log2(r); 
+}
 
-    float field = (a + b + c) / 3.0;
+// Distance to the scene
+float map (vec3 p)
+{
+    vec3 spherePos = vec3(sin(u_time) * 3., 0, 0);
+    
+    float sphere = sdSphere(p - spherePos, 1.);
+    float box = sdBox(p, vec3(.75)); // cube SDF
+    
+    return smin(sphere, box, 0.3);
+}
 
-    vec3 darkGreen = vec3(0.01, 0.06, 0.35);
-    vec3 brightGreen = vec3(0.2, 0.1, 0.81);
+void main()
+{
+    // Normalized pixel coordinates (from 0 to 1)
+    vec2 uv = (gl_FragCoord.xy * 2. - u_resolution.xy) / u_resolution.y;
 
-    float amount = smoothstep(-0.4, 0.8, field);
-    vec3 color = mix(darkGreen, brightGreen, amount);
+    // Ray Initialization
+    vec3 ro = vec3(0, 0, -3); // ray origin
+    vec3 rd = normalize(vec3(uv, 1)); // ray direction
+    vec3 col = vec3(0);
+    
+    float t = 0.; // total distance travelled
 
-    outColor = vec4(color, 1.0);
+    // Raymarching
+    for (int i = 0; i < 80; i++)
+    {
+        vec3 p = ro + rd * t; // position along the ray
+
+        float d = map(p); // current distance to scene 
+        t+= d; // "march" the ray
+        
+        if (d < .001 || t > 100.) break;
+    }
+
+    col = vec3(1.-t * .2);
+
+    // Output to screen
+    outColor = vec4(col,1.0);
 }

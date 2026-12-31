@@ -31,7 +31,7 @@ float map (vec3 p)
     vec3 spherePos = vec3(sin(u_time) * 3., 0, 0);
     
     float sphere = sdSphere(p - spherePos, 1.);
-    float box = sdBox(p, vec3(.75)); // cube SDF
+    float box = sdBox(p + vec3(0, cos(u_time), 0), vec3(.75)); // cube SDF
     
     return smin(sphere, box, 0.3);
 }
@@ -42,7 +42,7 @@ void main()
     vec2 uv = (gl_FragCoord.xy * 2. - u_resolution.xy) / u_resolution.y;
 
     // Ray Initialization
-    vec3 ro = vec3(0, 0, -3); // ray origin
+    vec3 ro = vec3(-2, 0, -3); // ray origin
     vec3 rd = normalize(vec3(uv, 1)); // ray direction
     vec3 col = vec3(0);
     
